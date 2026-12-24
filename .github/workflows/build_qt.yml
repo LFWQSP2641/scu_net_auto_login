@@ -10,7 +10,19 @@ env:
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            qt_host: windows
+            qt_arch: win64_msvc2022_64
+            qt_tools: 'tools_ninja tools_cmake tools_vcredist,qt.tools.vcredist_msvc2022_x64'
+          - os: ubuntu-latest
+            qt_host: linux
+            qt_arch: linux_gcc_64
+            qt_tools: ''
 
     steps:
     - uses: actions/checkout@v7
@@ -23,7 +35,8 @@ jobs:
     - name: Get cmake
       uses: lukka/get-cmake@latest
 
-    - uses: TheMrMilchmann/setup-msvc-dev@v3
+    - uses: TheMrMilchmann/setup-msvc-dev@v4
+      if: matrix.os == 'windows-latest'
       with:
         arch: x64
 
@@ -33,23 +46,28 @@ jobs:
         cache: 'true'
         version: ${{ env.QT_VERSION }}
         aqtsource: git+https://github.com/miurahr/aqtinstall.git@076e1659807d0b362a3ed684d54c2e9c775eb9c7
-        host: 'windows'
+        host: ${{ matrix.qt_host }}
         target: 'desktop'
-        arch: 'win64_msvc2022_64'
-        tools: 'tools_ninja tools_cmake tools_vcredist,qt.tools.vcredist_msvc2022_x64'
+        arch: ${{ matrix.qt_arch }}
+        tools: ${{ matrix.qt_tools }}
 
-    - name: Build Qt GUI
-      run: |
-        cd ScuNetAutoLogin
-        dotnet publish ./Sal.Qt -c Release -o ../publish
+    - name: Build Qt GUI (Windows)
+      if: matrix.os == 'windows-latest'
+      working-directory: ScuNetAutoLogin
+      run: dotnet build ./Sal.Qt -c Release -o ../publish
+
+    - name: Build Qt GUI (Linux)
+      if: matrix.os == 'ubuntu-latest'
+      working-directory: ScuNetAutoLogin
+      run: dotnet build ./Sal.Qt -c Release -o ../publish -p:QtDir="$QT_ROOT_DIR"
 
     - name: Setup 7-Zip
       uses: milliewalky/setup-7-zip@v2
 
     - name: Archive Qt GUI
+      working-directory: publish
       run: |
-        cd publish
-        7z a -tzip ../Sal.Qt-${{ matrix.os }}.zip *
+        7z a -tzip "${{ github.workspace }}/Sal.Qt-${{ matrix.os }}.zip" *
 
     - name: Upload artifact
       uses: actions/upload-artifact@v7
