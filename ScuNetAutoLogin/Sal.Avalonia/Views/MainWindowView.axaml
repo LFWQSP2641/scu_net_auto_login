@@ -5,8 +5,9 @@
     xmlns:conv="clr-namespace:Sal.Avalonia.Converters"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:res="clr-namespace:Sal.GUI.Resx;assembly=Sal.GUI"
     xmlns:vm="using:Sal.GUI.ViewModels"
-    Title="SCUNET Auto Login"
+    Title="{x:Static res:ResUI.AppTitle}"
     Width="860"
     Height="600"
     MinWidth="640"
@@ -60,7 +61,7 @@
                             <TextBlock
                                 FontSize="11"
                                 Foreground="{DynamicResource SemiColorText2}"
-                                Text="Auto Login" />
+                                Text="{x:Static res:ResUI.AppSubtitle}" />
                         </StackPanel>
 
                         <Button
@@ -74,7 +75,7 @@
                             Command="{Binding TogglePaneCommand}"
                             CornerRadius="8"
                             IsVisible="{Binding IsPaneOpen}"
-                            ToolTip.Tip="Toggle sidebar">
+                            ToolTip.Tip="{x:Static res:ResUI.TooltipToggleSidebar}">
                             <PathIcon
                                 Width="14"
                                 Height="14"
@@ -95,7 +96,7 @@
                         CornerRadius="10"
                         DockPanel.Dock="Top"
                         IsVisible="{Binding !IsPaneOpen}"
-                        ToolTip.Tip="Expand sidebar">
+                        ToolTip.Tip="{x:Static res:ResUI.TooltipExpandSidebar}">
                         <PathIcon
                             Width="16"
                             Height="16"

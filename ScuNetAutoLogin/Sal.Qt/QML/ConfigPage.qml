@@ -34,14 +34,14 @@ Item {
                     spacing: 2
 
                     Label {
-                        text: MainWindowAdaptor.configTitle
+                        text: LocalizationAdaptor.getString("NavConfig")
                         font.pixelSize: root.theme.fontDisplay
                         font.weight: Font.Bold
                         color: root.theme.textPrimary
                     }
 
                     Label {
-                        text: qsTr("Changes are saved automatically in the background")
+                        text: LocalizationAdaptor.getString("ConfigSubtitle")
                         font.pixelSize: root.theme.fontLabel
                         color: root.theme.textSecondary
                     }
@@ -69,7 +69,7 @@ Item {
                         }
 
                         Label {
-                            text: qsTr("Auto-save")
+                            text: LocalizationAdaptor.getString("LabelAutoSave")
                             font.pixelSize: root.theme.fontCaption
                             font.weight: Font.Medium
                             color: root.theme.textSecondary
@@ -87,8 +87,8 @@ Item {
                 Layout.rightMargin: root.theme.spXxl
                 theme: root.theme
                 iconName: "user"
-                title: qsTr("Account")
-                subtitle: qsTr("Default credentials used for automatic login")
+                title: LocalizationAdaptor.getString("CardAccountTitle")
+                subtitle: LocalizationAdaptor.getString("CardAccountSubtitle")
 
                 RowLayout {
                     Layout.fillWidth: true
@@ -98,8 +98,8 @@ Item {
                         Layout.fillWidth: true
                         theme: root.theme
                         iconName: "tag"
-                        label: ConfigEditAdaptor.remarkLabel
-                        placeholder: qsTr("Optional note")
+                        label: LocalizationAdaptor.getString("LbRemark")
+                        placeholder: LocalizationAdaptor.getString("PlaceholderOptionalNote")
                         text: ConfigEditAdaptor.account.remark
                         onTextEdited: function(newText) {
                             ConfigEditAdaptor.account.remark = newText
@@ -110,8 +110,8 @@ Item {
                         Layout.fillWidth: true
                         theme: root.theme
                         iconName: "user"
-                        label: ConfigEditAdaptor.usernameLabel
-                        placeholder: qsTr("Student ID")
+                        label: LocalizationAdaptor.getString("LbUsername")
+                        placeholder: LocalizationAdaptor.getString("PlaceholderStudentIdShort")
                         text: ConfigEditAdaptor.account.username
                         onTextEdited: function(newText) {
                             ConfigEditAdaptor.account.username = newText
@@ -124,8 +124,8 @@ Item {
                     theme: root.theme
                     iconName: "lock"
                     isPassword: true
-                    label: ConfigEditAdaptor.passwordLabel
-                    placeholder: qsTr("Account password")
+                    label: LocalizationAdaptor.getString("LbPassword")
+                    placeholder: LocalizationAdaptor.getString("PlaceholderAccountPassword")
                     text: ConfigEditAdaptor.account.password
                     onTextEdited: function(newText) {
                         ConfigEditAdaptor.account.password = newText
@@ -135,7 +135,7 @@ Item {
                 ServicePicker {
                     Layout.fillWidth: true
                     theme: root.theme
-                    label: ConfigEditAdaptor.serviceLabel
+                    label: LocalizationAdaptor.getString("LbService")
                     model: ConfigEditAdaptor.serviceChoices
                     selectedValue: ConfigEditAdaptor.account.service
                     onValueSelected: function(value) {
@@ -153,16 +153,16 @@ Item {
                 Layout.rightMargin: root.theme.spXxl
                 theme: root.theme
                 iconName: "retry"
-                title: qsTr("Login Options")
-                subtitle: qsTr("Timing, retry policy, and post-login automation")
+                title: LocalizationAdaptor.getString("CardLoginOptionsTitle")
+                subtitle: LocalizationAdaptor.getString("CardLoginOptionsSubtitle")
                 contentSpacing: root.theme.spMd
 
                 NumberStepper {
                     Layout.fillWidth: true
                     theme: root.theme
-                    label: ConfigEditAdaptor.initialDelayLabel
-                    hint: qsTr("Wait time before starting login")
-                    unit: "ms"
+                    label: LocalizationAdaptor.getString("LbInitialDelayMs")
+                    hint: LocalizationAdaptor.getString("HintInitialDelay")
+                    unit: LocalizationAdaptor.getString("UnitMs")
                     step: 100
                     minimumValue: 0
                     value: ConfigEditAdaptor.config.initialDelayMs
@@ -181,8 +181,8 @@ Item {
                 NumberStepper {
                     Layout.fillWidth: true
                     theme: root.theme
-                    label: ConfigEditAdaptor.retryCountLabel
-                    hint: qsTr("Use -1 to retry indefinitely")
+                    label: LocalizationAdaptor.getString("LbRetryCount")
+                    hint: LocalizationAdaptor.getString("HintRetryCount")
                     step: 1
                     minimumValue: -1
                     value: ConfigEditAdaptor.config.retryCount
@@ -201,9 +201,9 @@ Item {
                 NumberStepper {
                     Layout.fillWidth: true
                     theme: root.theme
-                    label: ConfigEditAdaptor.retryDelayLabel
-                    hint: qsTr("Interval between failed attempts")
-                    unit: "ms"
+                    label: LocalizationAdaptor.getString("LbRetryDelayMs")
+                    hint: LocalizationAdaptor.getString("HintRetryDelay")
+                    unit: LocalizationAdaptor.getString("UnitMs")
                     step: 250
                     minimumValue: 0
                     value: ConfigEditAdaptor.config.retryDelayMs
@@ -223,8 +223,8 @@ Item {
                     Layout.fillWidth: true
                     theme: root.theme
                     iconName: "hotspot"
-                    label: ConfigEditAdaptor.hotspotLabel
-                    description: qsTr("Automatically turn on mobile hotspot after login")
+                    label: LocalizationAdaptor.getString("LbEnableHotspot")
+                    description: LocalizationAdaptor.getString("HintEnableHotspot")
                     checked: ConfigEditAdaptor.config.enableHotspot
                     onToggled: function(isChecked) {
                         ConfigEditAdaptor.config.enableHotspot = isChecked
@@ -235,8 +235,8 @@ Item {
                     Layout.fillWidth: true
                     theme: root.theme
                     iconName: "wifi"
-                    label: ConfigEditAdaptor.connectWifiLabel
-                    description: qsTr("Automatically connect to SCUNET WiFi before login")
+                    label: LocalizationAdaptor.getString("LbConnectWifi")
+                    description: LocalizationAdaptor.getString("HintConnectWifi")
                     checked: ConfigEditAdaptor.config.connectScunetWifi
                     onToggled: function(isChecked) {
                         ConfigEditAdaptor.config.connectScunetWifi = isChecked
@@ -253,8 +253,8 @@ Item {
                 Layout.rightMargin: root.theme.spXxl
                 theme: root.theme
                 iconName: "rocket"
-                title: qsTr("Windows Startup")
-                subtitle: qsTr("Manage automatic launch when signing in to Windows")
+                title: LocalizationAdaptor.getString("CardWindowsStartupTitle")
+                subtitle: LocalizationAdaptor.getString("CardWindowsStartupSubtitle")
 
                 RowLayout {
                     Layout.fillWidth: true
@@ -265,7 +265,7 @@ Item {
                         theme: root.theme
                         variant: "tonal"
                         iconName: "rocket"
-                        text: ConfigEditAdaptor.addStartupLabel
+                        text: LocalizationAdaptor.getString("LbAddStartup")
                         command: ConfigEditAdaptor.addWindowsStartupQtC
                     }
 
@@ -274,7 +274,7 @@ Item {
                         theme: root.theme
                         variant: "danger"
                         iconName: "trash"
-                        text: ConfigEditAdaptor.removeStartupLabel
+                        text: LocalizationAdaptor.getString("LbRemoveStartup")
                         command: ConfigEditAdaptor.removeWindowsStartupQtC
                     }
                 }

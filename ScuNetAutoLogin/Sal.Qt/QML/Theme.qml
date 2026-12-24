@@ -1,4 +1,5 @@
 import QtQuick
+import Application
 
 QtObject {
     id: theme
@@ -110,11 +111,11 @@ QtObject {
 
     function modeTooltip() {
         if (mode === "light") {
-            return qsTr("Light")
+            return LocalizationAdaptor.getString("ThemeLight")
         }
         if (mode === "dark") {
-            return qsTr("Dark")
+            return LocalizationAdaptor.getString("ThemeDark")
         }
-        return qsTr("System")
+        return LocalizationAdaptor.getString("ThemeSystem")
     }
 }

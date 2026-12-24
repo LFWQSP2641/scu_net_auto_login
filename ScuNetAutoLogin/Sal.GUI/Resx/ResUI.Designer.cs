@@ -61,6 +61,159 @@ namespace Sal.GUI.Resx {
         }
         
         /// <summary>
+        ///   查找类似 Auto Login 的本地化字符串。
+        /// </summary>
+        public static string AppSubtitle {
+            get {
+                return ResourceManager.GetString("AppSubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 SCUNET Auto Login 的本地化字符串。
+        /// </summary>
+        public static string AppTitle {
+            get {
+                return ResourceManager.GetString("AppTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Default credentials used for automatic login 的本地化字符串。
+        /// </summary>
+        public static string CardAccountSubtitle {
+            get {
+                return ResourceManager.GetString("CardAccountSubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Account 的本地化字符串。
+        /// </summary>
+        public static string CardAccountTitle {
+            get {
+                return ResourceManager.GetString("CardAccountTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Timing, retry policy, and post-login automation 的本地化字符串。
+        /// </summary>
+        public static string CardLoginOptionsSubtitle {
+            get {
+                return ResourceManager.GetString("CardLoginOptionsSubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Login Options 的本地化字符串。
+        /// </summary>
+        public static string CardLoginOptionsTitle {
+            get {
+                return ResourceManager.GetString("CardLoginOptionsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Manage automatic launch when signing in to Windows 的本地化字符串。
+        /// </summary>
+        public static string CardWindowsStartupSubtitle {
+            get {
+                return ResourceManager.GetString("CardWindowsStartupSubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Windows Startup 的本地化字符串。
+        /// </summary>
+        public static string CardWindowsStartupTitle {
+            get {
+                return ResourceManager.GetString("CardWindowsStartupTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Changes are saved automatically in the background 的本地化字符串。
+        /// </summary>
+        public static string ConfigSubtitle {
+            get {
+                return ResourceManager.GetString("ConfigSubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Automatically connect to SCUNET WiFi before login 的本地化字符串。
+        /// </summary>
+        public static string HintConnectWifi {
+            get {
+                return ResourceManager.GetString("HintConnectWifi", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Automatically turn on mobile hotspot after login 的本地化字符串。
+        /// </summary>
+        public static string HintEnableHotspot {
+            get {
+                return ResourceManager.GetString("HintEnableHotspot", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Wait time before starting login 的本地化字符串。
+        /// </summary>
+        public static string HintInitialDelay {
+            get {
+                return ResourceManager.GetString("HintInitialDelay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Use -1 to retry indefinitely 的本地化字符串。
+        /// </summary>
+        public static string HintRetryCount {
+            get {
+                return ResourceManager.GetString("HintRetryCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Interval between failed attempts 的本地化字符串。
+        /// </summary>
+        public static string HintRetryDelay {
+            get {
+                return ResourceManager.GetString("HintRetryDelay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Auto-save 的本地化字符串。
+        /// </summary>
+        public static string LabelAutoSave {
+            get {
+                return ResourceManager.GetString("LabelAutoSave", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Connecting... 的本地化字符串。
+        /// </summary>
+        public static string LabelConnecting {
+            get {
+                return ResourceManager.GetString("LabelConnecting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Quick Actions 的本地化字符串。
+        /// </summary>
+        public static string LabelQuickActions {
+            get {
+                return ResourceManager.GetString("LabelQuickActions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Add Startup 的本地化字符串。
         /// </summary>
         public static string LbAddStartup {
@@ -214,6 +367,15 @@ namespace Sal.GUI.Resx {
         }
         
         /// <summary>
+        ///   查找类似 SCU Campus Network Authentication 的本地化字符串。
+        /// </summary>
+        public static string LoginSubtitle {
+            get {
+                return ResourceManager.GetString("LoginSubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   查找类似 Login successful! 的本地化字符串。
         /// </summary>
         public static string MsgLoginSuccess {
@@ -255,6 +417,150 @@ namespace Sal.GUI.Resx {
         public static string NavLogin {
             get {
                 return ResourceManager.GetString("NavLogin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Account password 的本地化字符串。
+        /// </summary>
+        public static string PlaceholderAccountPassword {
+            get {
+                return ResourceManager.GetString("PlaceholderAccountPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Optional note 的本地化字符串。
+        /// </summary>
+        public static string PlaceholderOptionalNote {
+            get {
+                return ResourceManager.GetString("PlaceholderOptionalNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Enter your password 的本地化字符串。
+        /// </summary>
+        public static string PlaceholderPassword {
+            get {
+                return ResourceManager.GetString("PlaceholderPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Enter your student ID 的本地化字符串。
+        /// </summary>
+        public static string PlaceholderStudentId {
+            get {
+                return ResourceManager.GetString("PlaceholderStudentId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Student ID 的本地化字符串。
+        /// </summary>
+        public static string PlaceholderStudentIdShort {
+            get {
+                return ResourceManager.GetString("PlaceholderStudentIdShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Could not save configuration:  的本地化字符串。
+        /// </summary>
+        public static string SaveErrorPrefix {
+            get {
+                return ResourceManager.GetString("SaveErrorPrefix", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Authenticating with campus network... 的本地化字符串。
+        /// </summary>
+        public static string StatusAuthenticating {
+            get {
+                return ResourceManager.GetString("StatusAuthenticating", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Connected 的本地化字符串。
+        /// </summary>
+        public static string StatusConnected {
+            get {
+                return ResourceManager.GetString("StatusConnected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Failed 的本地化字符串。
+        /// </summary>
+        public static string StatusFailed {
+            get {
+                return ResourceManager.GetString("StatusFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Signing in 的本地化字符串。
+        /// </summary>
+        public static string StatusSigningIn {
+            get {
+                return ResourceManager.GetString("StatusSigningIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Dark 的本地化字符串。
+        /// </summary>
+        public static string ThemeDark {
+            get {
+                return ResourceManager.GetString("ThemeDark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Light 的本地化字符串。
+        /// </summary>
+        public static string ThemeLight {
+            get {
+                return ResourceManager.GetString("ThemeLight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 System 的本地化字符串。
+        /// </summary>
+        public static string ThemeSystem {
+            get {
+                return ResourceManager.GetString("ThemeSystem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Expand sidebar 的本地化字符串。
+        /// </summary>
+        public static string TooltipExpandSidebar {
+            get {
+                return ResourceManager.GetString("TooltipExpandSidebar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Toggle sidebar 的本地化字符串。
+        /// </summary>
+        public static string TooltipToggleSidebar {
+            get {
+                return ResourceManager.GetString("TooltipToggleSidebar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 ms 的本地化字符串。
+        /// </summary>
+        public static string UnitMs {
+            get {
+                return ResourceManager.GetString("UnitMs", resourceCulture);
             }
         }
     }

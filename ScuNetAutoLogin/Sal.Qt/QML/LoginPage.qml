@@ -10,7 +10,7 @@ Item {
 
     readonly property bool isLoggingIn: LoginAdaptor.loginQtC.isRunning
     readonly property bool isSuccess: LoginAdaptor.hasLoginMessage
-                                      && LoginAdaptor.loginMessage === LoginAdaptor.successMessage
+                                      && LoginAdaptor.loginMessage === LocalizationAdaptor.getString("MsgLoginSuccess")
     readonly property string bannerSeverity: {
         if (isLoggingIn) return "running"
         if (!LoginAdaptor.hasLoginMessage) return "info"
@@ -43,14 +43,14 @@ Item {
                     spacing: 2
 
                     Label {
-                        text: LoginAdaptor.loginLabel
+                        text: LocalizationAdaptor.getString("LbLogin")
                         font.pixelSize: root.theme.fontDisplay
                         font.weight: Font.Bold
                         color: root.theme.textPrimary
                     }
 
                     Label {
-                        text: qsTr("SCU Campus Network Authentication")
+                        text: LocalizationAdaptor.getString("LoginSubtitle")
                         font.pixelSize: root.theme.fontLabel
                         color: root.theme.textSecondary
                     }
@@ -90,10 +90,10 @@ Item {
 
                         Label {
                             text: root.isLoggingIn
-                                  ? qsTr("Signing in")
+                                  ? LocalizationAdaptor.getString("StatusSigningIn")
                                   : root.isSuccess
-                                    ? qsTr("Connected")
-                                    : qsTr("Failed")
+                                    ? LocalizationAdaptor.getString("StatusConnected")
+                                    : LocalizationAdaptor.getString("StatusFailed")
                             font.pixelSize: root.theme.fontCaption
                             font.weight: Font.DemiBold
                             color: root.isLoggingIn
@@ -121,8 +121,8 @@ Item {
                     Layout.fillWidth: true
                     theme: root.theme
                     iconName: "user"
-                    label: LoginAdaptor.usernameLabel
-                    placeholder: qsTr("Enter your student ID")
+                    label: LocalizationAdaptor.getString("LbUsername")
+                    placeholder: LocalizationAdaptor.getString("PlaceholderStudentId")
                     text: LoginAdaptor.username
                     onTextEdited: function(newText) {
                         LoginAdaptor.username = newText
@@ -136,8 +136,8 @@ Item {
                     theme: root.theme
                     iconName: "lock"
                     isPassword: true
-                    label: LoginAdaptor.passwordLabel
-                    placeholder: qsTr("Enter your password")
+                    label: LocalizationAdaptor.getString("LbPassword")
+                    placeholder: LocalizationAdaptor.getString("PlaceholderPassword")
                     text: LoginAdaptor.password
                     onTextEdited: function(newText) {
                         LoginAdaptor.password = newText
@@ -152,7 +152,7 @@ Item {
                 ServicePicker {
                     Layout.fillWidth: true
                     theme: root.theme
-                    label: LoginAdaptor.serviceLabel
+                    label: LocalizationAdaptor.getString("LbService")
                     model: LoginAdaptor.serviceChoices
                     selectedValue: LoginAdaptor.service
                     onValueSelected: function(value) {
@@ -167,7 +167,7 @@ Item {
                     variant: "filled"
                     buttonHeight: 46
                     iconName: "login"
-                    text: root.isLoggingIn ? qsTr("Connecting...") : LoginAdaptor.loginLabel
+                    text: root.isLoggingIn ? LocalizationAdaptor.getString("LabelConnecting") : LocalizationAdaptor.getString("LbLogin")
                     command: LoginAdaptor.loginQtC
                 }
 
@@ -177,7 +177,7 @@ Item {
                     shown: LoginAdaptor.hasLoginMessage || root.isLoggingIn
                     severity: root.bannerSeverity
                     text: root.isLoggingIn
-                          ? qsTr("Authenticating with campus network...")
+                          ? LocalizationAdaptor.getString("StatusAuthenticating")
                           : LoginAdaptor.loginMessage
                 }
             }
@@ -194,7 +194,7 @@ Item {
                 contentSpacing: root.theme.spMd
 
                 Label {
-                    text: qsTr("Quick Actions")
+                    text: LocalizationAdaptor.getString("LabelQuickActions")
                     font.pixelSize: root.theme.fontLabel
                     font.weight: Font.DemiBold
                     color: root.theme.textSecondary
@@ -209,7 +209,7 @@ Item {
                         theme: root.theme
                         variant: "tonal"
                         iconName: "hotspot"
-                        text: LoginAdaptor.hotspotLabel
+                        text: LocalizationAdaptor.getString("LbEnableHotspot")
                         command: LoginAdaptor.openHotspotQtC
                     }
 
@@ -218,7 +218,7 @@ Item {
                         theme: root.theme
                         variant: "tonal"
                         iconName: "wifi"
-                        text: LoginAdaptor.connectWifiLabel
+                        text: LocalizationAdaptor.getString("LbConnectWifi")
                         command: LoginAdaptor.connectScunetWifiQtC
                     }
                 }

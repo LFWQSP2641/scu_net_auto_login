@@ -26,7 +26,7 @@
             <Grid ColumnDefinitions="*,Auto">
                 <StackPanel Grid.Column="0" Spacing="2">
                     <TextBlock Classes="page-title" Text="{x:Static res:ResUI.NavConfig}" />
-                    <TextBlock Classes="page-subtitle" Text="Changes are saved automatically in the background" />
+                    <TextBlock Classes="page-subtitle" Text="{x:Static res:ResUI.ConfigSubtitle}" />
                 </StackPanel>
 
                 <Border Grid.Column="1" Classes="pill-badge">
@@ -40,7 +40,7 @@
                             FontSize="11"
                             FontWeight="Medium"
                             Foreground="{DynamicResource SemiColorText1}"
-                            Text="Auto-save" />
+                            Text="{x:Static res:ResUI.LabelAutoSave}" />
                     </StackPanel>
                 </Border>
             </Grid>
@@ -58,8 +58,8 @@
                                 Foreground="{DynamicResource SemiColorPrimary}" />
                         </Border>
                         <StackPanel VerticalAlignment="Center" Spacing="1">
-                            <TextBlock Classes="card-title" Text="Account" />
-                            <TextBlock Classes="card-subtitle" Text="Default credentials used for automatic login" />
+                            <TextBlock Classes="card-title" Text="{x:Static res:ResUI.CardAccountTitle}" />
+                            <TextBlock Classes="card-subtitle" Text="{x:Static res:ResUI.CardAccountSubtitle}" />
                         </StackPanel>
                     </StackPanel>
 
@@ -71,7 +71,7 @@
                             <TextBlock Classes="field-label" Text="{x:Static res:ResUI.LbRemark}" />
                             <TextBox
                                 Height="38"
-                                PlaceholderText="Optional note"
+                                PlaceholderText="{x:Static res:ResUI.PlaceholderOptionalNote}"
                                 Text="{Binding Account.Remark, Mode=TwoWay}" />
                         </StackPanel>
 
@@ -79,7 +79,7 @@
                             <TextBlock Classes="field-label" Text="{x:Static res:ResUI.LbUsername}" />
                             <TextBox
                                 Height="38"
-                                PlaceholderText="Student ID"
+                                PlaceholderText="{x:Static res:ResUI.PlaceholderStudentIdShort}"
                                 Text="{Binding Account.Username, Mode=TwoWay}" />
                         </StackPanel>
                     </Grid>
@@ -91,7 +91,7 @@
                             Height="38"
                             Classes="revealPasswordButton"
                             PasswordChar="•"
-                            PlaceholderText="Account password"
+                            PlaceholderText="{x:Static res:ResUI.PlaceholderAccountPassword}"
                             Text="{Binding Account.Password, Mode=TwoWay}" />
                     </StackPanel>
 
@@ -122,8 +122,8 @@
                                 Foreground="{DynamicResource SemiColorPrimary}" />
                         </Border>
                         <StackPanel VerticalAlignment="Center" Spacing="1">
-                            <TextBlock Classes="card-title" Text="Login Options" />
-                            <TextBlock Classes="card-subtitle" Text="Timing, retry policy, and post-login automation" />
+                            <TextBlock Classes="card-title" Text="{x:Static res:ResUI.CardLoginOptionsTitle}" />
+                            <TextBlock Classes="card-subtitle" Text="{x:Static res:ResUI.CardLoginOptionsSubtitle}" />
                         </StackPanel>
                     </StackPanel>
 
@@ -136,13 +136,13 @@
                             VerticalAlignment="Center"
                             Spacing="2">
                             <TextBlock Classes="setting-title" Text="{x:Static res:ResUI.LbInitialDelayMs}" />
-                            <TextBlock Classes="setting-hint" Text="Wait time before starting login" />
+                            <TextBlock Classes="setting-hint" Text="{x:Static res:ResUI.HintInitialDelay}" />
                         </StackPanel>
                         <NumericUpDown
                             Grid.Column="2"
                             FormatString="0"
                             Increment="100"
-                            InnerRightContent="ms"
+                            InnerRightContent="{x:Static res:ResUI.UnitMs}"
                             Minimum="0"
                             Value="{Binding Config.InitialDelayMs, Mode=TwoWay}" />
                     </Grid>
@@ -156,7 +156,7 @@
                             VerticalAlignment="Center"
                             Spacing="2">
                             <TextBlock Classes="setting-title" Text="{x:Static res:ResUI.LbRetryCount}" />
-                            <TextBlock Classes="setting-hint" Text="Use -1 to retry indefinitely" />
+                            <TextBlock Classes="setting-hint" Text="{x:Static res:ResUI.HintRetryCount}" />
                         </StackPanel>
                         <NumericUpDown
                             Grid.Column="2"
@@ -175,13 +175,13 @@
                             VerticalAlignment="Center"
                             Spacing="2">
                             <TextBlock Classes="setting-title" Text="{x:Static res:ResUI.LbRetryDelayMs}" />
-                            <TextBlock Classes="setting-hint" Text="Interval between failed attempts" />
+                            <TextBlock Classes="setting-hint" Text="{x:Static res:ResUI.HintRetryDelay}" />
                         </StackPanel>
                         <NumericUpDown
                             Grid.Column="2"
                             FormatString="0"
                             Increment="250"
-                            InnerRightContent="ms"
+                            InnerRightContent="{x:Static res:ResUI.UnitMs}"
                             Minimum="0"
                             Value="{Binding Config.RetryDelayMs, Mode=TwoWay}" />
                     </Grid>
@@ -203,7 +203,7 @@
                             VerticalAlignment="Center"
                             Spacing="1">
                             <TextBlock Classes="setting-title" Text="{x:Static res:ResUI.LbEnableHotspot}" />
-                            <TextBlock Classes="setting-hint" Text="Automatically turn on mobile hotspot after login" />
+                            <TextBlock Classes="setting-hint" Text="{x:Static res:ResUI.HintEnableHotspot}" />
                         </StackPanel>
                         <ToggleSwitch
                             Grid.Column="2"
@@ -228,7 +228,7 @@
                             VerticalAlignment="Center"
                             Spacing="1">
                             <TextBlock Classes="setting-title" Text="{x:Static res:ResUI.LbConnectWifi}" />
-                            <TextBlock Classes="setting-hint" Text="Automatically connect to SCUNET WiFi before login" />
+                            <TextBlock Classes="setting-hint" Text="{x:Static res:ResUI.HintConnectWifi}" />
                         </StackPanel>
                         <ToggleSwitch
                             Grid.Column="2"
@@ -252,8 +252,8 @@
                                 Foreground="{DynamicResource SemiColorPrimary}" />
                         </Border>
                         <StackPanel VerticalAlignment="Center" Spacing="1">
-                            <TextBlock Classes="card-title" Text="Windows Startup" />
-                            <TextBlock Classes="card-subtitle" Text="Manage automatic launch when signing in to Windows" />
+                            <TextBlock Classes="card-title" Text="{x:Static res:ResUI.CardWindowsStartupTitle}" />
+                            <TextBlock Classes="card-subtitle" Text="{x:Static res:ResUI.CardWindowsStartupSubtitle}" />
                         </StackPanel>
                     </StackPanel>
 

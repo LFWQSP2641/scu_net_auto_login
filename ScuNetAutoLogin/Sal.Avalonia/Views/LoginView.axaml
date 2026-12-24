@@ -25,7 +25,7 @@
             <!--  Page Header  -->
             <StackPanel Spacing="2">
                 <TextBlock Classes="page-title" Text="{x:Static res:ResUI.LbLogin}" />
-                <TextBlock Classes="page-subtitle" Text="SCU Campus Network Authentication" />
+                <TextBlock Classes="page-subtitle" Text="{x:Static res:ResUI.LoginSubtitle}" />
             </StackPanel>
 
             <!--  Primary Credentials Card  -->
@@ -37,7 +37,7 @@
                         <TextBox
                             Height="40"
                             Classes="clearButton"
-                            PlaceholderText="Enter your student ID"
+                            PlaceholderText="{x:Static res:ResUI.PlaceholderStudentId}"
                             Text="{Binding Username, Mode=TwoWay}">
                             <TextBox.InnerLeftContent>
                                 <PathIcon
@@ -57,7 +57,7 @@
                             Height="40"
                             Classes="revealPasswordButton"
                             PasswordChar="•"
-                            PlaceholderText="Enter your password"
+                            PlaceholderText="{x:Static res:ResUI.PlaceholderPassword}"
                             Text="{Binding Password, Mode=TwoWay}">
                             <TextBox.InnerLeftContent>
                                 <PathIcon
@@ -145,7 +145,7 @@
                     <TextBlock
                         Classes="field-label"
                         FontWeight="SemiBold"
-                        Text="Quick Actions" />
+                        Text="{x:Static res:ResUI.LabelQuickActions}" />
                     <Grid ColumnDefinitions="*,12,*">
                         <Button
                             Grid.Column="0"

@@ -163,4 +163,106 @@
   <data name="LbRemoveStartup" xml:space="preserve">
     <value>删除开机自启</value>
   </data>
+  <data name="AppTitle" xml:space="preserve">
+    <value>SCUNET 自动登录</value>
+  </data>
+  <data name="AppSubtitle" xml:space="preserve">
+    <value>自动登录</value>
+  </data>
+  <data name="TooltipToggleSidebar" xml:space="preserve">
+    <value>收起侧边栏</value>
+  </data>
+  <data name="TooltipExpandSidebar" xml:space="preserve">
+    <value>展开侧边栏</value>
+  </data>
+  <data name="LoginSubtitle" xml:space="preserve">
+    <value>四川大学校园网认证</value>
+  </data>
+  <data name="PlaceholderStudentId" xml:space="preserve">
+    <value>请输入学号</value>
+  </data>
+  <data name="PlaceholderPassword" xml:space="preserve">
+    <value>请输入密码</value>
+  </data>
+  <data name="LabelQuickActions" xml:space="preserve">
+    <value>快捷操作</value>
+  </data>
+  <data name="ConfigSubtitle" xml:space="preserve">
+    <value>更改会在后台自动保存</value>
+  </data>
+  <data name="LabelAutoSave" xml:space="preserve">
+    <value>自动保存</value>
+  </data>
+  <data name="CardAccountTitle" xml:space="preserve">
+    <value>账号</value>
+  </data>
+  <data name="CardAccountSubtitle" xml:space="preserve">
+    <value>用于自动登录的默认凭据</value>
+  </data>
+  <data name="PlaceholderOptionalNote" xml:space="preserve">
+    <value>可选备注</value>
+  </data>
+  <data name="PlaceholderStudentIdShort" xml:space="preserve">
+    <value>学号</value>
+  </data>
+  <data name="PlaceholderAccountPassword" xml:space="preserve">
+    <value>账号密码</value>
+  </data>
+  <data name="CardLoginOptionsTitle" xml:space="preserve">
+    <value>登录选项</value>
+  </data>
+  <data name="CardLoginOptionsSubtitle" xml:space="preserve">
+    <value>时间、重试策略与登录后自动化</value>
+  </data>
+  <data name="HintInitialDelay" xml:space="preserve">
+    <value>开始登录前的等待时间</value>
+  </data>
+  <data name="HintRetryCount" xml:space="preserve">
+    <value>使用 -1 表示无限重试</value>
+  </data>
+  <data name="HintRetryDelay" xml:space="preserve">
+    <value>失败重试的时间间隔</value>
+  </data>
+  <data name="HintEnableHotspot" xml:space="preserve">
+    <value>登录后自动开启移动热点</value>
+  </data>
+  <data name="HintConnectWifi" xml:space="preserve">
+    <value>登录前自动连接 SCUNET WiFi</value>
+  </data>
+  <data name="CardWindowsStartupTitle" xml:space="preserve">
+    <value>Windows 启动项</value>
+  </data>
+  <data name="CardWindowsStartupSubtitle" xml:space="preserve">
+    <value>管理登录 Windows 时的自动启动</value>
+  </data>
+  <data name="UnitMs" xml:space="preserve">
+    <value>毫秒</value>
+  </data>
+  <data name="StatusSigningIn" xml:space="preserve">
+    <value>正在登录</value>
+  </data>
+  <data name="StatusConnected" xml:space="preserve">
+    <value>已连接</value>
+  </data>
+  <data name="StatusFailed" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="LabelConnecting" xml:space="preserve">
+    <value>连接中...</value>
+  </data>
+  <data name="StatusAuthenticating" xml:space="preserve">
+    <value>正在认证校园网...</value>
+  </data>
+  <data name="SaveErrorPrefix" xml:space="preserve">
+    <value>无法保存配置：</value>
+  </data>
+  <data name="ThemeLight" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="ThemeDark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="ThemeSystem" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
 </root>

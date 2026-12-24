@@ -163,4 +163,106 @@
   <data name="LbRemoveStartup" xml:space="preserve">
     <value>Remove Startup</value>
   </data>
+  <data name="AppTitle" xml:space="preserve">
+    <value>SCUNET Auto Login</value>
+  </data>
+  <data name="AppSubtitle" xml:space="preserve">
+    <value>Auto Login</value>
+  </data>
+  <data name="TooltipToggleSidebar" xml:space="preserve">
+    <value>Toggle sidebar</value>
+  </data>
+  <data name="TooltipExpandSidebar" xml:space="preserve">
+    <value>Expand sidebar</value>
+  </data>
+  <data name="LoginSubtitle" xml:space="preserve">
+    <value>SCU Campus Network Authentication</value>
+  </data>
+  <data name="PlaceholderStudentId" xml:space="preserve">
+    <value>Enter your student ID</value>
+  </data>
+  <data name="PlaceholderPassword" xml:space="preserve">
+    <value>Enter your password</value>
+  </data>
+  <data name="LabelQuickActions" xml:space="preserve">
+    <value>Quick Actions</value>
+  </data>
+  <data name="ConfigSubtitle" xml:space="preserve">
+    <value>Changes are saved automatically in the background</value>
+  </data>
+  <data name="LabelAutoSave" xml:space="preserve">
+    <value>Auto-save</value>
+  </data>
+  <data name="CardAccountTitle" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="CardAccountSubtitle" xml:space="preserve">
+    <value>Default credentials used for automatic login</value>
+  </data>
+  <data name="PlaceholderOptionalNote" xml:space="preserve">
+    <value>Optional note</value>
+  </data>
+  <data name="PlaceholderStudentIdShort" xml:space="preserve">
+    <value>Student ID</value>
+  </data>
+  <data name="PlaceholderAccountPassword" xml:space="preserve">
+    <value>Account password</value>
+  </data>
+  <data name="CardLoginOptionsTitle" xml:space="preserve">
+    <value>Login Options</value>
+  </data>
+  <data name="CardLoginOptionsSubtitle" xml:space="preserve">
+    <value>Timing, retry policy, and post-login automation</value>
+  </data>
+  <data name="HintInitialDelay" xml:space="preserve">
+    <value>Wait time before starting login</value>
+  </data>
+  <data name="HintRetryCount" xml:space="preserve">
+    <value>Use -1 to retry indefinitely</value>
+  </data>
+  <data name="HintRetryDelay" xml:space="preserve">
+    <value>Interval between failed attempts</value>
+  </data>
+  <data name="HintEnableHotspot" xml:space="preserve">
+    <value>Automatically turn on mobile hotspot after login</value>
+  </data>
+  <data name="HintConnectWifi" xml:space="preserve">
+    <value>Automatically connect to SCUNET WiFi before login</value>
+  </data>
+  <data name="CardWindowsStartupTitle" xml:space="preserve">
+    <value>Windows Startup</value>
+  </data>
+  <data name="CardWindowsStartupSubtitle" xml:space="preserve">
+    <value>Manage automatic launch when signing in to Windows</value>
+  </data>
+  <data name="UnitMs" xml:space="preserve">
+    <value>ms</value>
+  </data>
+  <data name="StatusSigningIn" xml:space="preserve">
+    <value>Signing in</value>
+  </data>
+  <data name="StatusConnected" xml:space="preserve">
+    <value>Connected</value>
+  </data>
+  <data name="StatusFailed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="LabelConnecting" xml:space="preserve">
+    <value>Connecting...</value>
+  </data>
+  <data name="StatusAuthenticating" xml:space="preserve">
+    <value>Authenticating with campus network...</value>
+  </data>
+  <data name="SaveErrorPrefix" xml:space="preserve">
+    <value>Could not save configuration: </value>
+  </data>
+  <data name="ThemeLight" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="ThemeDark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="ThemeSystem" xml:space="preserve">
+    <value>System</value>
+  </data>
 </root>

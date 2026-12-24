@@ -18,7 +18,7 @@ ApplicationWindow {
     Material.foreground: appTheme.textPrimary
 
     visible: true
-    title: "SCUNET Auto Login"
+    title: LocalizationAdaptor.getString("AppTitle")
     width: 860
     height: 600
     minimumWidth: 660
@@ -132,7 +132,7 @@ ApplicationWindow {
                         }
 
                         Label {
-                            text: qsTr("Auto Login")
+                            text: LocalizationAdaptor.getString("AppSubtitle")
                             font.pixelSize: appTheme.fontCaption
                             color: appTheme.textMuted
                         }
@@ -144,7 +144,7 @@ ApplicationWindow {
                     Layout.fillWidth: true
                     theme: appTheme
                     iconName: "login"
-                    text: MainWindowAdaptor.loginTitle
+                    text: LocalizationAdaptor.getString("NavLogin")
                     shortcutHint: "Ctrl+1"
                     active: root.currentIndex === 0
                     onClicked: root.navigateTo("login")
@@ -154,7 +154,7 @@ ApplicationWindow {
                     Layout.fillWidth: true
                     theme: appTheme
                     iconName: "settings"
-                    text: MainWindowAdaptor.configTitle
+                    text: LocalizationAdaptor.getString("NavConfig")
                     shortcutHint: "Ctrl+2"
                     active: root.currentIndex === 1
                     onClicked: root.navigateTo("config")
@@ -203,7 +203,7 @@ ApplicationWindow {
                         }
 
                         Label {
-                            text: appTheme.isDark ? "Dark" : "Light"
+                            text: appTheme.isDark ? LocalizationAdaptor.getString("ThemeDark") : LocalizationAdaptor.getString("ThemeLight")
                             font.pixelSize: 10
                             color: appTheme.textMuted
                         }
@@ -285,7 +285,7 @@ ApplicationWindow {
                 shown: root.closeError.length > 0
                 severity: "error"
                 dismissible: true
-                text: qsTr("Could not save configuration: ") + root.closeError
+                text: LocalizationAdaptor.getString("SaveErrorPrefix") + root.closeError
                 onDismissed: root.closeError = ""
             }
         }

@@ -36,6 +36,7 @@
         <None Include="QML\**" />
         <Compile Include="Adaptors\ConfigEditAdaptor.cs" />
         <Compile Include="Adaptors\LoginAdaptor.cs" />
+        <Compile Include="Adaptors\LocalizationAdaptor.cs" />
         <Compile Include="Adaptors\MainWindowAdaptor.cs" />
         <Compile Include="Common\QtCommand.cs" />
         <Compile Include="Program.cs" />
