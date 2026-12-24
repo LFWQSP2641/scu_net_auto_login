@@ -6,8 +6,8 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:res="clr-namespace:Sal.GUI.Resx;assembly=Sal.GUI"
     xmlns:vm="using:Sal.GUI.ViewModels"
-    d:DesignHeight="450"
-    d:DesignWidth="800"
+    d:DesignHeight="640"
+    d:DesignWidth="650"
     x:DataType="vm:ConfigEditViewModel"
     mc:Ignorable="d">
 
@@ -15,40 +15,287 @@
         <vm:ConfigEditViewModel />
     </Design.DataContext>
 
-    <ScrollViewer>
-        <StackPanel Margin="16" Spacing="12">
-            <TextBlock Text="{x:Static res:ResUI.LbRemark}" />
-            <TextBox Text="{Binding Account.Remark, Mode=TwoWay}" />
-            <TextBlock Text="{x:Static res:ResUI.LbUsername}" />
-            <TextBox Text="{Binding Account.Username, Mode=TwoWay}" />
-            <TextBlock Text="{x:Static res:ResUI.LbPassword}" />
-            <TextBox
-                Classes="RevealPasswordButton"
-                PasswordChar="*"
-                Text="{Binding Account.Password, Mode=TwoWay}" />
-            <TextBlock Text="{x:Static res:ResUI.LbService}" />
-            <ComboBox
-                MinWidth="200"
-                DisplayMemberBinding="{Binding Name}"
-                ItemsSource="{x:Static vm:ConfigEditViewModel.ServiceOptions}"
-                SelectedValue="{Binding Account.Service, Mode=TwoWay}"
-                SelectedValueBinding="{Binding Id}" />
-            <Separator Margin="0,8" />
-            <TextBlock Text="{x:Static res:ResUI.LbInitialDelayMs}" />
-            <TextBox Text="{Binding Config.InitialDelayMs, Mode=TwoWay}" />
-            <TextBlock Text="{x:Static res:ResUI.LbRetryCount}" />
-            <TextBox Text="{Binding Config.RetryCount, Mode=TwoWay}" />
-            <TextBlock Text="{x:Static res:ResUI.LbRetryDelayMs}" />
-            <TextBox Text="{Binding Config.RetryDelayMs, Mode=TwoWay}" />
-            <CheckBox Content="{x:Static res:ResUI.LbEnableHotspot}"
-                      IsChecked="{Binding Config.EnableHotspot, Mode=TwoWay}" />
-            <CheckBox Content="{x:Static res:ResUI.LbConnectWifi}"
-                      IsChecked="{Binding Config.ConnectSCUNETWifi, Mode=TwoWay}" />
-            <StackPanel Orientation="Horizontal" Spacing="8">
-                <Button Command="{Binding AddWindowsStartupCommand}" Content="{x:Static res:ResUI.LbAddStartup}" />
-                <Button Command="{Binding RemoveWindowsStartupCommand}" Content="{x:Static res:ResUI.LbRemoveStartup}" />
-            </StackPanel>
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <StackPanel
+            MaxWidth="640"
+            Margin="24,20,24,28"
+            HorizontalAlignment="Stretch"
+            Spacing="16">
+
+            <!--  Page Header  -->
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Grid.Column="0" Spacing="2">
+                    <TextBlock Classes="page-title" Text="{x:Static res:ResUI.NavConfig}" />
+                    <TextBlock Classes="page-subtitle" Text="Changes are saved automatically in the background" />
+                </StackPanel>
+
+                <Border Grid.Column="1" Classes="pill-badge">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <PathIcon
+                            Width="12"
+                            Height="12"
+                            Data="{StaticResource SemiIconTick}"
+                            Foreground="{DynamicResource SemiColorSuccess}" />
+                        <TextBlock
+                            FontSize="11"
+                            FontWeight="Medium"
+                            Foreground="{DynamicResource SemiColorText1}"
+                            Text="Auto-save" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!--  Account Card  -->
+            <Border Classes="section-card">
+                <StackPanel Spacing="16">
+                    <!--  Card Header  -->
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Border Classes="icon-badge">
+                            <PathIcon
+                                Width="16"
+                                Height="16"
+                                Data="{StaticResource SemiIconUser}"
+                                Foreground="{DynamicResource SemiColorPrimary}" />
+                        </Border>
+                        <StackPanel VerticalAlignment="Center" Spacing="1">
+                            <TextBlock Classes="card-title" Text="Account" />
+                            <TextBlock Classes="card-subtitle" Text="Default credentials used for automatic login" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Border Classes="card-divider" />
+
+                    <!--  Remark + Username  -->
+                    <Grid ColumnDefinitions="*,14,*">
+                        <StackPanel Grid.Column="0" Spacing="6">
+                            <TextBlock Classes="field-label" Text="{x:Static res:ResUI.LbRemark}" />
+                            <TextBox
+                                Height="38"
+                                PlaceholderText="Optional note"
+                                Text="{Binding Account.Remark, Mode=TwoWay}" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2" Spacing="6">
+                            <TextBlock Classes="field-label" Text="{x:Static res:ResUI.LbUsername}" />
+                            <TextBox
+                                Height="38"
+                                PlaceholderText="Student ID"
+                                Text="{Binding Account.Username, Mode=TwoWay}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!--  Password  -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Classes="field-label" Text="{x:Static res:ResUI.LbPassword}" />
+                        <TextBox
+                            Height="38"
+                            Classes="revealPasswordButton"
+                            PasswordChar="•"
+                            PlaceholderText="Account password"
+                            Text="{Binding Account.Password, Mode=TwoWay}" />
+                    </StackPanel>
+
+                    <!--  Service  -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Classes="field-label" Text="{x:Static res:ResUI.LbService}" />
+                        <ComboBox
+                            Height="38"
+                            HorizontalAlignment="Stretch"
+                            DisplayMemberBinding="{Binding Name}"
+                            ItemsSource="{x:Static vm:ConfigEditViewModel.ServiceOptions}"
+                            SelectedValue="{Binding Account.Service, Mode=TwoWay}"
+                            SelectedValueBinding="{Binding Id}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!--  Login Options Card  -->
+            <Border Classes="section-card">
+                <StackPanel Spacing="14">
+                    <!--  Card Header  -->
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Border Classes="icon-badge">
+                            <PathIcon
+                                Width="16"
+                                Height="16"
+                                Data="{StaticResource SemiIconSetting}"
+                                Foreground="{DynamicResource SemiColorPrimary}" />
+                        </Border>
+                        <StackPanel VerticalAlignment="Center" Spacing="1">
+                            <TextBlock Classes="card-title" Text="Login Options" />
+                            <TextBlock Classes="card-subtitle" Text="Timing, retry policy, and post-login automation" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Border Classes="card-divider" />
+
+                    <!--  Initial Delay  -->
+                    <Grid ColumnDefinitions="*,16,172">
+                        <StackPanel
+                            Grid.Column="0"
+                            VerticalAlignment="Center"
+                            Spacing="2">
+                            <TextBlock Classes="setting-title" Text="{x:Static res:ResUI.LbInitialDelayMs}" />
+                            <TextBlock Classes="setting-hint" Text="Wait time before starting login" />
+                        </StackPanel>
+                        <NumericUpDown
+                            Grid.Column="2"
+                            FormatString="0"
+                            Increment="100"
+                            InnerRightContent="ms"
+                            Minimum="0"
+                            Value="{Binding Config.InitialDelayMs, Mode=TwoWay}" />
+                    </Grid>
+
+                    <Border Classes="card-divider" />
+
+                    <!--  Retry Count  -->
+                    <Grid ColumnDefinitions="*,16,172">
+                        <StackPanel
+                            Grid.Column="0"
+                            VerticalAlignment="Center"
+                            Spacing="2">
+                            <TextBlock Classes="setting-title" Text="{x:Static res:ResUI.LbRetryCount}" />
+                            <TextBlock Classes="setting-hint" Text="Use -1 to retry indefinitely" />
+                        </StackPanel>
+                        <NumericUpDown
+                            Grid.Column="2"
+                            FormatString="0"
+                            Increment="1"
+                            Minimum="-1"
+                            Value="{Binding Config.RetryCount, Mode=TwoWay}" />
+                    </Grid>
+
+                    <Border Classes="card-divider" />
+
+                    <!--  Retry Delay  -->
+                    <Grid ColumnDefinitions="*,16,172">
+                        <StackPanel
+                            Grid.Column="0"
+                            VerticalAlignment="Center"
+                            Spacing="2">
+                            <TextBlock Classes="setting-title" Text="{x:Static res:ResUI.LbRetryDelayMs}" />
+                            <TextBlock Classes="setting-hint" Text="Interval between failed attempts" />
+                        </StackPanel>
+                        <NumericUpDown
+                            Grid.Column="2"
+                            FormatString="0"
+                            Increment="250"
+                            InnerRightContent="ms"
+                            Minimum="0"
+                            Value="{Binding Config.RetryDelayMs, Mode=TwoWay}" />
+                    </Grid>
+
+                    <Border Classes="card-divider" />
+
+                    <!--  Enable Hotspot Toggle  -->
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <Border Grid.Column="0" Classes="setting-icon">
+                            <PathIcon
+                                Width="14"
+                                Height="14"
+                                Data="{StaticResource SemiIconShare}"
+                                Foreground="{DynamicResource SemiColorText1}" />
+                        </Border>
+                        <StackPanel
+                            Grid.Column="1"
+                            Margin="12,0"
+                            VerticalAlignment="Center"
+                            Spacing="1">
+                            <TextBlock Classes="setting-title" Text="{x:Static res:ResUI.LbEnableHotspot}" />
+                            <TextBlock Classes="setting-hint" Text="Automatically turn on mobile hotspot after login" />
+                        </StackPanel>
+                        <ToggleSwitch
+                            Grid.Column="2"
+                            VerticalAlignment="Center"
+                            IsChecked="{Binding Config.EnableHotspot, Mode=TwoWay}"
+                            OffContent=""
+                            OnContent="" />
+                    </Grid>
+
+                    <!--  Connect WiFi Toggle  -->
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <Border Grid.Column="0" Classes="setting-icon">
+                            <PathIcon
+                                Width="14"
+                                Height="14"
+                                Data="{StaticResource SemiIconSignal}"
+                                Foreground="{DynamicResource SemiColorText1}" />
+                        </Border>
+                        <StackPanel
+                            Grid.Column="1"
+                            Margin="12,0"
+                            VerticalAlignment="Center"
+                            Spacing="1">
+                            <TextBlock Classes="setting-title" Text="{x:Static res:ResUI.LbConnectWifi}" />
+                            <TextBlock Classes="setting-hint" Text="Automatically connect to SCUNET WiFi before login" />
+                        </StackPanel>
+                        <ToggleSwitch
+                            Grid.Column="2"
+                            VerticalAlignment="Center"
+                            IsChecked="{Binding Config.ConnectSCUNETWifi, Mode=TwoWay}"
+                            OffContent=""
+                            OnContent="" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!--  Windows Startup Card  -->
+            <Border Classes="section-card">
+                <StackPanel Spacing="14">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Border Classes="icon-badge">
+                            <PathIcon
+                                Width="16"
+                                Height="16"
+                                Data="{StaticResource SemiIconPlay}"
+                                Foreground="{DynamicResource SemiColorPrimary}" />
+                        </Border>
+                        <StackPanel VerticalAlignment="Center" Spacing="1">
+                            <TextBlock Classes="card-title" Text="Windows Startup" />
+                            <TextBlock Classes="card-subtitle" Text="Manage automatic launch when signing in to Windows" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Border Classes="card-divider" />
+
+                    <Grid ColumnDefinitions="*,12,*">
+                        <Button
+                            Grid.Column="0"
+                            Height="40"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            Command="{Binding AddWindowsStartupCommand}"
+                            CornerRadius="10">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <PathIcon
+                                    Width="14"
+                                    Height="14"
+                                    Data="{StaticResource SemiIconPlus}"
+                                    Foreground="{DynamicResource SemiColorText1}" />
+                                <TextBlock Text="{x:Static res:ResUI.LbAddStartup}" />
+                            </StackPanel>
+                        </Button>
+
+                        <Button
+                            Grid.Column="2"
+                            Height="40"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            Classes="Danger"
+                            Command="{Binding RemoveWindowsStartupCommand}"
+                            CornerRadius="10">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <PathIcon
+                                    Width="14"
+                                    Height="14"
+                                    Data="{StaticResource SemiIconDelete}" />
+                                <TextBlock Text="{x:Static res:ResUI.LbRemoveStartup}" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                </StackPanel>
+            </Border>
         </StackPanel>
     </ScrollViewer>
-
 </UserControl>

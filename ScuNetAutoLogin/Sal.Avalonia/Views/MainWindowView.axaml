@@ -6,11 +6,17 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="using:Sal.GUI.ViewModels"
-    Title="Sal.Avalonia"
-    d:DesignHeight="450"
-    d:DesignWidth="800"
+    Title="SCUNET Auto Login"
+    Width="860"
+    Height="600"
+    MinWidth="640"
+    MinHeight="480"
+    d:DesignHeight="600"
+    d:DesignWidth="860"
     x:DataType="vm:MainWindowViewModel"
+    Background="{DynamicResource SemiColorBackground0}"
     Icon="/Assets/avalonia-logo.ico"
+    WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
 
     <Design.DataContext>
@@ -19,72 +25,124 @@
 
     <SplitView
         x:Name="MainSplitView"
-        CompactPaneLength="48"
+        CompactPaneLength="64"
         DisplayMode="CompactInline"
         IsPaneOpen="{Binding IsPaneOpen, Mode=TwoWay}"
-        OpenPaneLength="260"
-        PaneBackground="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}">
+        OpenPaneLength="212"
+        PaneBackground="{DynamicResource SemiColorNavBackground}">
 
         <SplitView.Pane>
-            <StackPanel Spacing="8">
-                <Button
-                    Width="40"
-                    HorizontalAlignment="Left"
-                    Classes.pane-open="{Binding #MainSplitView.IsPaneOpen}"
-                    Command="{Binding TogglePaneCommand}">
-                    <Button.Styles>
-                        <Style Selector="Button">
-                            <Setter Property="Margin" Value="4,8,4,0" />
-                            <Setter Property="Transitions">
-                                <Transitions>
-                                    <ThicknessTransition
-                                        Easing="{StaticResource SplitViewPaneAnimationEasing}"
-                                        Property="Margin"
-                                        Duration="{StaticResource SplitViewPaneAnimationOpenDuration}" />
-                                </Transitions>
-                            </Setter>
-                        </Style>
-                        <Style Selector="Button.pane-open">
-                            <Setter Property="Margin" Value="10,8,10,0" />
-                        </Style>
-                    </Button.Styles>
-                    <Button.Content>
-                        <PathIcon Width="20" Data="{StaticResource SemiIconMenu}" />
-                    </Button.Content>
-                </Button>
+            <Border BorderBrush="{DynamicResource SemiColorBorder}" BorderThickness="0,0,1,0">
+                <DockPanel Margin="10,12">
+                    <!--  Brand & Collapse Toggle  -->
+                    <Grid
+                        Margin="2,2,2,16"
+                        ColumnDefinitions="Auto,*,Auto"
+                        DockPanel.Dock="Top">
+                        <Border Grid.Column="0" Classes="brand-badge">
+                            <PathIcon
+                                Width="18"
+                                Height="18"
+                                Data="{StaticResource SemiIconGlobe}"
+                                Foreground="White" />
+                        </Border>
 
-                <ListBox
-                    Background="Transparent"
-                    ItemsSource="{Binding NavItems}"
-                    SelectedItem="{Binding SelectedNavItem}">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate>
-                            <DockPanel Margin="8,6">
-                                <PathIcon
-                                    Width="20"
-                                    Height="20"
-                                    DockPanel.Dock="Left">
-                                    <PathIcon.Data>
-                                        <MultiBinding Converter="{x:Static conv:AppResourceByKeyConverter.Instance}">
-                                            <Binding Path="IconGeometry" />
-                                            <Binding Path="ActualThemeVariant"
-                                                     RelativeSource="{RelativeSource AncestorType=TopLevel}" />
-                                        </MultiBinding>
-                                    </PathIcon.Data>
-                                </PathIcon>
-                                <TextBlock
-                                    Margin="12,0,0,0"
-                                    IsVisible="{Binding IsPaneOpen, RelativeSource={RelativeSource AncestorType=SplitView}}"
-                                    Text="{Binding Title}" />
-                            </DockPanel>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
-            </StackPanel>
+                        <StackPanel
+                            Grid.Column="1"
+                            Margin="10,0,4,0"
+                            VerticalAlignment="Center"
+                            IsVisible="{Binding IsPaneOpen}">
+                            <TextBlock
+                                FontSize="14"
+                                FontWeight="Bold"
+                                Foreground="{DynamicResource SemiColorText0}"
+                                Text="SCUNET" />
+                            <TextBlock
+                                FontSize="11"
+                                Foreground="{DynamicResource SemiColorText2}"
+                                Text="Auto Login" />
+                        </StackPanel>
+
+                        <Button
+                            Grid.Column="2"
+                            Width="28"
+                            Height="28"
+                            Padding="0"
+                            VerticalAlignment="Center"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Command="{Binding TogglePaneCommand}"
+                            CornerRadius="8"
+                            IsVisible="{Binding IsPaneOpen}"
+                            ToolTip.Tip="Toggle sidebar">
+                            <PathIcon
+                                Width="14"
+                                Height="14"
+                                Data="{StaticResource SemiIconSidebar}"
+                                Foreground="{DynamicResource SemiColorText2}" />
+                        </Button>
+                    </Grid>
+
+                    <!--  Expand button when collapsed  -->
+                    <Button
+                        Height="36"
+                        Margin="0,0,0,8"
+                        Padding="0"
+                        HorizontalAlignment="Stretch"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Command="{Binding TogglePaneCommand}"
+                        CornerRadius="10"
+                        DockPanel.Dock="Top"
+                        IsVisible="{Binding !IsPaneOpen}"
+                        ToolTip.Tip="Expand sidebar">
+                        <PathIcon
+                            Width="16"
+                            Height="16"
+                            Data="{StaticResource SemiIconMenu}"
+                            Foreground="{DynamicResource SemiColorText1}" />
+                    </Button>
+
+                    <!--  Navigation Items  -->
+                    <ListBox
+                        Classes="nav-list"
+                        ItemsSource="{Binding NavItems}"
+                        SelectedItem="{Binding SelectedNavItem}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:NavItem">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <PathIcon
+                                        Width="18"
+                                        Height="18"
+                                        VerticalAlignment="Center">
+                                        <PathIcon.Data>
+                                            <MultiBinding Converter="{x:Static conv:AppResourceByKeyConverter.Instance}">
+                                                <Binding Path="IconGeometry" />
+                                                <Binding Path="ActualThemeVariant" RelativeSource="{RelativeSource AncestorType=TopLevel}" />
+                                            </MultiBinding>
+                                        </PathIcon.Data>
+                                    </PathIcon>
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        FontSize="13"
+                                        IsVisible="{Binding IsPaneOpen, RelativeSource={RelativeSource AncestorType=SplitView}}"
+                                        Text="{Binding Title}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
         </SplitView.Pane>
 
         <SplitView.Content>
-            <ContentControl Margin="16" Content="{Binding CurrentPage}" />
+            <Border Background="{DynamicResource SemiColorBackground0}">
+                <TransitioningContentControl Content="{Binding CurrentPage}">
+                    <TransitioningContentControl.PageTransition>
+                        <CrossFade Duration="0:0:0.18" />
+                    </TransitioningContentControl.PageTransition>
+                </TransitioningContentControl>
+            </Border>
         </SplitView.Content>
     </SplitView>
 </Window>

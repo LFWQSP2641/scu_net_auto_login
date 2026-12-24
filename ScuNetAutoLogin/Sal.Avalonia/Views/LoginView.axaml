@@ -6,8 +6,8 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:res="clr-namespace:Sal.GUI.Resx;assembly=Sal.GUI"
     xmlns:vm="using:Sal.GUI.ViewModels"
-    d:DesignHeight="450"
-    d:DesignWidth="800"
+    d:DesignHeight="580"
+    d:DesignWidth="650"
     x:DataType="vm:LoginViewModel"
     mc:Ignorable="d">
 
@@ -15,58 +15,174 @@
         <vm:LoginViewModel />
     </Design.DataContext>
 
-    <DockPanel Margin="8">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
         <StackPanel
-            HorizontalAlignment="Center"
-            DockPanel.Dock="Bottom"
-            Orientation="Horizontal"
-            Spacing="8">
-            <Button Command="{Binding LoginCommand}" Content="{x:Static res:ResUI.LbLogin}" />
-            <Separator />
-            <Button Command="{Binding OpenHotspotCommand}" Content="{x:Static res:ResUI.LbEnableHotspot}" />
-            <Button Command="{Binding ConnectSCUNETWifiCommand}" Content="{x:Static res:ResUI.LbConnectWifi}" />
-        </StackPanel>
-        <StackPanel Orientation="Vertical" Spacing="8">
-            <Border
-                Margin="20"
-                Padding="15"
-                Background="{DynamicResource SystemRegionBrushLow}"
-                BoxShadow="0 4 10 0 #40000000"
-                CornerRadius="8">
-                <StackPanel Spacing="12">
-                    <TextBlock Text="{x:Static res:ResUI.LbUsername}" />
-                    <TextBox Text="{Binding Username, Mode=TwoWay}" />
-                    <TextBlock Text="{x:Static res:ResUI.LbPassword}" />
-                    <TextBox
-                        Classes="RevealPasswordButton"
-                        PasswordChar="*"
-                        Text="{Binding Password, Mode=TwoWay}" />
-                    <TextBlock Text="{x:Static res:ResUI.LbService}" />
-                    <ComboBox
-                        MinWidth="200"
-                        DisplayMemberBinding="{Binding Name}"
-                        ItemsSource="{x:Static vm:LoginViewModel.ServiceOptions}"
-                        SelectedValue="{Binding Service, Mode=TwoWay}"
-                        SelectedValueBinding="{Binding Id}" />
-                </StackPanel>
-            </Border>
-            <Border
-                Margin="20"
-                Padding="15"
-                Background="{DynamicResource SystemRegionBrushLow}"
-                BoxShadow="0 4 10 0 #40000000"
-                CornerRadius="8"
-                IsVisible="{Binding HasLoginMessage}">
-                <StackPanel>
-                    <TextBlock>
-                        <Run FontWeight="Bold" Text="{x:Static res:ResUI.LbMessage}" />
-                        <Run Text=": " />
-                        <LineBreak />
-                        <Run Text="{Binding LoginMessage, Mode=OneWay}" />
-                    </TextBlock>
-                </StackPanel>
-            </Border>
-        </StackPanel>
-    </DockPanel>
+            MaxWidth="560"
+            Margin="24,20,24,24"
+            HorizontalAlignment="Stretch"
+            Spacing="16">
 
+            <!--  Page Header  -->
+            <StackPanel Spacing="2">
+                <TextBlock Classes="page-title" Text="{x:Static res:ResUI.LbLogin}" />
+                <TextBlock Classes="page-subtitle" Text="SCU Campus Network Authentication" />
+            </StackPanel>
+
+            <!--  Primary Credentials Card  -->
+            <Border Classes="section-card">
+                <StackPanel Spacing="16">
+                    <!--  Username  -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Classes="field-label" Text="{x:Static res:ResUI.LbUsername}" />
+                        <TextBox
+                            Height="40"
+                            Classes="clearButton"
+                            PlaceholderText="Enter your student ID"
+                            Text="{Binding Username, Mode=TwoWay}">
+                            <TextBox.InnerLeftContent>
+                                <PathIcon
+                                    Width="15"
+                                    Height="15"
+                                    Margin="10,0,4,0"
+                                    Data="{StaticResource SemiIconUser}"
+                                    Foreground="{DynamicResource SemiColorText2}" />
+                            </TextBox.InnerLeftContent>
+                        </TextBox>
+                    </StackPanel>
+
+                    <!--  Password  -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Classes="field-label" Text="{x:Static res:ResUI.LbPassword}" />
+                        <TextBox
+                            Height="40"
+                            Classes="revealPasswordButton"
+                            PasswordChar="•"
+                            PlaceholderText="Enter your password"
+                            Text="{Binding Password, Mode=TwoWay}">
+                            <TextBox.InnerLeftContent>
+                                <PathIcon
+                                    Width="15"
+                                    Height="15"
+                                    Margin="10,0,4,0"
+                                    Data="{StaticResource SemiIconLock}"
+                                    Foreground="{DynamicResource SemiColorText2}" />
+                            </TextBox.InnerLeftContent>
+                        </TextBox>
+                    </StackPanel>
+
+                    <!--  Service  -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Classes="field-label" Text="{x:Static res:ResUI.LbService}" />
+                        <ComboBox
+                            Height="40"
+                            HorizontalAlignment="Stretch"
+                            DisplayMemberBinding="{Binding Name}"
+                            ItemsSource="{x:Static vm:LoginViewModel.ServiceOptions}"
+                            SelectedValue="{Binding Service, Mode=TwoWay}"
+                            SelectedValueBinding="{Binding Id}" />
+                    </StackPanel>
+
+                    <!--  Primary Login Action  -->
+                    <Button
+                        Height="42"
+                        Margin="0,4,0,0"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Classes="Primary"
+                        Command="{Binding LoginCommand}"
+                        CornerRadius="10"
+                        IsDefault="True"
+                        Theme="{DynamicResource SolidButton}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <PathIcon
+                                Width="15"
+                                Height="15"
+                                Data="{StaticResource SemiIconForward}" />
+                            <TextBlock
+                                FontSize="13"
+                                FontWeight="SemiBold"
+                                Text="{x:Static res:ResUI.LbLogin}" />
+                        </StackPanel>
+                    </Button>
+
+                    <!--  Status Message Banner  -->
+                    <Border
+                        Padding="12,10"
+                        Background="{DynamicResource SemiColorPrimaryLight}"
+                        BorderBrush="{DynamicResource SemiColorPrimary}"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        IsVisible="{Binding HasLoginMessage}">
+                        <Grid ColumnDefinitions="Auto,*">
+                            <PathIcon
+                                Grid.Column="0"
+                                Width="15"
+                                Height="15"
+                                Margin="0,2,10,0"
+                                VerticalAlignment="Top"
+                                Data="{StaticResource SemiIconInfoCircle}"
+                                Foreground="{DynamicResource SemiColorPrimary}" />
+                            <StackPanel Grid.Column="1" Spacing="2">
+                                <TextBlock
+                                    FontSize="12"
+                                    FontWeight="SemiBold"
+                                    Foreground="{DynamicResource SemiColorText0}"
+                                    Text="{x:Static res:ResUI.LbMessage}" />
+                                <SelectableTextBlock
+                                    FontSize="12"
+                                    Foreground="{DynamicResource SemiColorText1}"
+                                    Text="{Binding LoginMessage, Mode=OneWay}"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <!--  Quick Actions Card  -->
+            <Border Classes="compact-card">
+                <StackPanel Spacing="12">
+                    <TextBlock
+                        Classes="field-label"
+                        FontWeight="SemiBold"
+                        Text="Quick Actions" />
+                    <Grid ColumnDefinitions="*,12,*">
+                        <Button
+                            Grid.Column="0"
+                            Height="40"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            Command="{Binding OpenHotspotCommand}"
+                            CornerRadius="10">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <PathIcon
+                                    Width="15"
+                                    Height="15"
+                                    Data="{StaticResource SemiIconShare}"
+                                    Foreground="{DynamicResource SemiColorText1}" />
+                                <TextBlock Text="{x:Static res:ResUI.LbEnableHotspot}" />
+                            </StackPanel>
+                        </Button>
+
+                        <Button
+                            Grid.Column="2"
+                            Height="40"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            Command="{Binding ConnectSCUNETWifiCommand}"
+                            CornerRadius="10">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <PathIcon
+                                    Width="15"
+                                    Height="15"
+                                    Data="{StaticResource SemiIconSignal}"
+                                    Foreground="{DynamicResource SemiColorText1}" />
+                                <TextBlock Text="{x:Static res:ResUI.LbConnectWifi}" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
 </UserControl>
