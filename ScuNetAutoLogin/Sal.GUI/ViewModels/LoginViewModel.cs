@@ -23,15 +23,15 @@ public partial class LoginViewModel : ViewModelBase
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(LoginCommand))]
-    public partial string Username { get; set; } = string.Empty;
+    public partial string Username { get; set; }
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(LoginCommand))]
-    public partial string Password { get; set; } = string.Empty;
+    public partial string Password { get; set; }
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(LoginCommand))]
-    public partial string Service { get; set; } = string.Empty;
+    public partial string Service { get; set; }
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasLoginMessage))]

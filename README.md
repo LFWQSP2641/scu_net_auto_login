@@ -110,11 +110,18 @@
 ./Sal.Avalonia.exe cli login -u 123 -p 123 -s EDUNET --initial-delay 5 --enable-hotspot --connectscunet-wifi
 ```
 
+#### Qt GUI
+
+Qt GUI 提供登录、配置编辑、热点和 Wi-Fi 操作以及 Windows 启动项管理。界面使用 Qt Quick/QML，与 Avalonia 版本采用独立的界面设计。
+
+Linux 下运行 Qt GUI 需要安装 Qt 6.12+ 运行时，并确保 Qt 的 `lib`、`plugins`、`qml` 目录可被程序找到（例如设置 `LD_LIBRARY_PATH`、`QT_PLUGIN_PATH`、`QML2_IMPORT_PATH`）。
+
 ## 技术栈
 
 - C# (.NET 10)
 - NativeAOT
 - Avalonia
+- Qt Quick/QML (Qt Bridge for C#)
 - ConsoleAppFramework
 - CommunityToolkit.Mvvm
 
