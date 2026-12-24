@@ -110,11 +110,16 @@
 ./Sal.Avalonia.exe cli login -u 123 -p 123 -s EDUNET --initial-delay 5 --enable-hotspot --connectscunet-wifi
 ```
 
+#### Qt GUI
+
+Qt GUI 提供登录、配置编辑、热点和 Wi-Fi 操作以及 Windows 启动项管理。界面使用 Qt Quick/QML，与 Avalonia 版本采用独立的界面设计。
+
 ## 技术栈
 
 - C# (.NET 10)
 - NativeAOT
 - Avalonia
+- Qt Quick/QML (Qt Bridge for C#)
 - ConsoleAppFramework
 - CommunityToolkit.Mvvm
 

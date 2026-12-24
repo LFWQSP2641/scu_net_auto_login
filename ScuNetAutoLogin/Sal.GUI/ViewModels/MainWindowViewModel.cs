@@ -34,18 +34,6 @@ public partial class MainWindowViewModel : ViewModelBase
 
     [ObservableProperty] public partial ViewModelBase? CurrentPage { get; set; }
 
-    // private static Geometry? ResolveIconGeometry(string resourceKey)
-    // {
-    //    if (Application.Current is null)
-    //    {
-    //        return null;
-    //    }
-
-    //    return Application.Current.TryGetResource(resourceKey, null, out var resource)
-    //        ? resource as Geometry
-    //        : null;
-    // }
-
     [RelayCommand]
     private void TogglePane()
     {

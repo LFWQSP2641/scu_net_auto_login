@@ -78,6 +78,11 @@ public partial class ConfigEditViewModel : ViewModelBase
         _saveGate.Dispose();
     }
 
+    public Task SaveNowAsync()
+    {
+        return SaveIfChangedAsync();
+    }
+
     private async Task MonitorConfigChangesAsync(CancellationToken token)
     {
         using var timer = new PeriodicTimer(SaveCheckInterval);
