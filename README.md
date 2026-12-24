@@ -105,9 +105,9 @@
 可以通过命令行参数 `cli` 启动 GUI 版本的 CLI 模式：
 
 ```bash
-./Sal.GUI.exe cli
+./Sal.Avalonia.exe cli
 # 使用命令行方式登录
-./Sal.GUI.exe cli login -u 123 -p 123 -s EDUNET --initial-delay 5 --enable-hotspot --connectscunet-wifi
+./Sal.Avalonia.exe cli login -u 123 -p 123 -s EDUNET --initial-delay 5 --enable-hotspot --connectscunet-wifi
 ```
 
 ## 技术栈

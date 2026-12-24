@@ -1,11 +1,12 @@
 <Window
-    x:Class="Sal.GUI.Views.MainWindowView"
+    x:Class="Sal.Avalonia.Views.MainWindowView"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:conv="clr-namespace:Sal.Avalonia.Converters"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="using:Sal.GUI.ViewModels"
-    Title="Sal.GUI"
+    Title="Sal.Avalonia"
     d:DesignHeight="450"
     d:DesignWidth="800"
     x:DataType="vm:MainWindowViewModel"
@@ -25,12 +26,28 @@
         PaneBackground="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}">
 
         <SplitView.Pane>
-            <StackPanel Margin="4" Spacing="8">
+            <StackPanel Spacing="8">
                 <Button
                     Width="40"
-                    Margin="0,4,0,4"
                     HorizontalAlignment="Left"
+                    Classes.pane-open="{Binding #MainSplitView.IsPaneOpen}"
                     Command="{Binding TogglePaneCommand}">
+                    <Button.Styles>
+                        <Style Selector="Button">
+                            <Setter Property="Margin" Value="4,8,4,0" />
+                            <Setter Property="Transitions">
+                                <Transitions>
+                                    <ThicknessTransition
+                                        Easing="{StaticResource SplitViewPaneAnimationEasing}"
+                                        Property="Margin"
+                                        Duration="{StaticResource SplitViewPaneAnimationOpenDuration}" />
+                                </Transitions>
+                            </Setter>
+                        </Style>
+                        <Style Selector="Button.pane-open">
+                            <Setter Property="Margin" Value="10,8,10,0" />
+                        </Style>
+                    </Button.Styles>
                     <Button.Content>
                         <PathIcon Width="20" Data="{StaticResource SemiIconMenu}" />
                     </Button.Content>
@@ -46,8 +63,15 @@
                                 <PathIcon
                                     Width="20"
                                     Height="20"
-                                    Data="{Binding IconGeometry}"
-                                    DockPanel.Dock="Left" />
+                                    DockPanel.Dock="Left">
+                                    <PathIcon.Data>
+                                        <MultiBinding Converter="{x:Static conv:AppResourceByKeyConverter.Instance}">
+                                            <Binding Path="IconGeometry" />
+                                            <Binding Path="ActualThemeVariant"
+                                                     RelativeSource="{RelativeSource AncestorType=TopLevel}" />
+                                        </MultiBinding>
+                                    </PathIcon.Data>
+                                </PathIcon>
                                 <TextBlock
                                     Margin="12,0,0,0"
                                     IsVisible="{Binding IsPaneOpen, RelativeSource={RelativeSource AncestorType=SplitView}}"

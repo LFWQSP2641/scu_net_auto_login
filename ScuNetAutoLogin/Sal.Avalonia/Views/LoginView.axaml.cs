@@ -1,6 +1,6 @@
 using Avalonia.Controls;
 
-namespace Sal.GUI.Views;
+namespace Sal.Avalonia.Views;
 
 public partial class LoginView : UserControl
 {

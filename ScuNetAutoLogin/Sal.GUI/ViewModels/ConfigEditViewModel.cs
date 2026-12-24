@@ -1,8 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Sal.GUI.Models;
@@ -33,7 +28,7 @@ public partial class ConfigEditViewModel : ViewModelBase
         Account = Config.UserList.First();
 
         _lastSavedSnapshot = CreateSnapshot(Config.ToConfigItem());
-        //_monitorTask = MonitorConfigChangesAsync(_monitorCts.Token);
+        // _monitorTask = MonitorConfigChangesAsync(_monitorCts.Token);
         _monitorTask = Task.Run(() => MonitorConfigChangesAsync(_monitorCts.Token));
     }
 

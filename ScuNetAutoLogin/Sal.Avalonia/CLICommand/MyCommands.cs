@@ -6,7 +6,7 @@ using ServiceLib.Helper;
 using ServiceLib.Resx;
 using ServiceLib.Service;
 
-namespace Sal.GUI.CLICommand;
+namespace Sal.Avalonia.CLICommand;
 
 public class MyCommands
 {

@@ -77,14 +77,14 @@ public static class StartupHelper
     {
         var processPath = Environment.ProcessPath;
         var executablePath = string.IsNullOrWhiteSpace(processPath)
-            ? Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Sal.GUI.exe")
+            ? Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Sal.Avalonia.exe")
             : processPath;
 
-        if (!executablePath.EndsWith("Sal.GUI.exe", StringComparison.OrdinalIgnoreCase))
+        if (!executablePath.EndsWith("Sal.Avalonia.exe", StringComparison.OrdinalIgnoreCase))
         {
             executablePath =
                 Path.Combine(Path.GetDirectoryName(executablePath) ?? AppDomain.CurrentDomain.BaseDirectory,
-                    "Sal.GUI.exe");
+                    "Sal.Avalonia.exe");
         }
 
         return $"\"{executablePath}\" cli";

@@ -1,6 +1,4 @@
 using System.Collections.ObjectModel;
-using Avalonia;
-using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Sal.GUI.Resx;
@@ -15,14 +13,14 @@ public partial class MainWindowViewModel : ViewModelBase
         {
             Id = "config",
             Title = ResUI.NavConfig,
-            IconGeometry = ResolveIconGeometry("SemiIconSettingStroked"),
+            IconGeometry = "SemiIconSettingStroked",
         });
 
         NavItems.Add(new NavItem
         {
             Id = "login",
             Title = ResUI.NavLogin,
-            IconGeometry = ResolveIconGeometry("SemiIconUserStroked"),
+            IconGeometry = "SemiIconUserStroked",
         });
 
         SelectedNavItem = NavItems[0];
@@ -36,17 +34,17 @@ public partial class MainWindowViewModel : ViewModelBase
 
     [ObservableProperty] public partial ViewModelBase? CurrentPage { get; set; }
 
-    private static Geometry? ResolveIconGeometry(string resourceKey)
-    {
-        if (Application.Current is null)
-        {
-            return null;
-        }
+    // private static Geometry? ResolveIconGeometry(string resourceKey)
+    // {
+    //    if (Application.Current is null)
+    //    {
+    //        return null;
+    //    }
 
-        return Application.Current.TryGetResource(resourceKey, null, out var resource)
-            ? resource as Geometry
-            : null;
-    }
+    //    return Application.Current.TryGetResource(resourceKey, null, out var resource)
+    //        ? resource as Geometry
+    //        : null;
+    // }
 
     [RelayCommand]
     private void TogglePane()
@@ -78,5 +76,5 @@ public class NavItem
 {
     public string Id { get; set; } = string.Empty;
     public string Title { get; set; } = string.Empty;
-    public Geometry? IconGeometry { get; set; }
+    public string? IconGeometry { get; set; }
 }

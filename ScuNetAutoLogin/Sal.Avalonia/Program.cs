@@ -3,10 +3,10 @@ using System.Linq;
 using System.Runtime.Versioning;
 using Avalonia;
 using ConsoleAppFramework;
-using Sal.GUI.CLICommand;
+using Sal.Avalonia.CLICommand;
 using ServiceLib.Manager;
 
-namespace Sal.GUI;
+namespace Sal.Avalonia;
 
 internal sealed class Program
 {

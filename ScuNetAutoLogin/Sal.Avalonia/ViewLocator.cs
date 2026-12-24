@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Sal.Avalonia.Views;
 using Sal.GUI.Resx;
 using Sal.GUI.ViewModels;
-using Sal.GUI.Views;
 
-namespace Sal.GUI;
+namespace Sal.Avalonia;
 
 /// <summary>
 ///     Given a view model, returns the corresponding view if possible.

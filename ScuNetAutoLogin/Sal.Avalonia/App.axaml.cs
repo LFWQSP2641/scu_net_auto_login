@@ -1,10 +1,10 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using Sal.Avalonia.Views;
 using Sal.GUI.ViewModels;
-using Sal.GUI.Views;
 
-namespace Sal.GUI;
+namespace Sal.Avalonia;
 
 public class App : Application
 {

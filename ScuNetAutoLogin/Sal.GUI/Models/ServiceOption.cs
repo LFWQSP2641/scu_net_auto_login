@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Sal.GUI.Resx;
 
 namespace Sal.GUI.Models;

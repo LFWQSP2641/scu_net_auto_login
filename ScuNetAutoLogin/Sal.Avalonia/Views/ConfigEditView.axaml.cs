@@ -2,7 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Sal.GUI.ViewModels;
 
-namespace Sal.GUI.Views;
+namespace Sal.Avalonia.Views;
 
 public partial class ConfigEditView : UserControl
 {

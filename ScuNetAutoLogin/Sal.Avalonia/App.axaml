@@ -1,8 +1,8 @@
 <Application
-    x:Class="Sal.GUI.App"
+    x:Class="Sal.Avalonia.App"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:Sal.GUI"
+    xmlns:local="using:Sal.Avalonia"
     xmlns:semi="https://irihi.tech/semi"
     RequestedThemeVariant="Default">
     <!--  "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options.  -->
